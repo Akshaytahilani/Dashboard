@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Akshay Tahilani</title>
+    <!-- Tailwind CSS for modern styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- ECharts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.3/echarts.min.js"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        .sidebar-transition { transition: all 0.3s ease; }
+        .card-shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06); }
+        .active-nav { background-color: #3b82f61a; color: #2563eb; border-right: 4px solid #2563eb; }
+    </style>
+</head>
+<body class="flex min-h-screen overflow-x-hidden">
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="w-64 bg-white border-r border-gray-200 hidden md:flex flex-col sidebar-transition">
+        <div class="p-6 flex flex-col items-center justify-center border-b border-gray-100">
+            <div class="h-12 w-12 bg-blue-600 rounded-lg flex items-center justify-center text-white mb-2">
+                <i data-lucide="building-2"></i>
+            </div>
+            <h1 class="font-bold text-gray-800 text-lg uppercase tracking-wider text-center">Akshay Tahilani</h1>
+        </div>
+        
+        <nav class="mt-6 flex-grow">
+            <div class="px-4 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-widest">Menu</div>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50 active-nav">
+                <i data-lucide="layout-dashboard" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Dashboard</span>
+            </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                <i data-lucide="calendar" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Today's Schedule</span>
+            </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                <i data-lucide="zap" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Leads</span>
+            </a>
+            
+            <div class="px-4 mt-8 mb-2 text-xs font-semibold text-gray-400 uppercase tracking-widest">Admin</div>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                <i data-lucide="users" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Team Members</span>
+            </a>
+            <a href="#" class="flex items-center px-6 py-3 text-gray-600 hover:bg-gray-50">
+                <i data-lucide="settings" class="w-5 h-5 mr-3"></i>
+                <span class="font-medium">Settings</span>
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-gray-100">
+            <button class="w-full flex items-center justify-center px-4 py-2 bg-red-50 text-red-600 rounded-lg hover:bg-red-100 transition">
+                <i data-lucide="log-out" class="w-4 h-4 mr-2"></i>
+                Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0 overflow-hidden">
+        <!-- Header -->
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-4 md:px-8 z-10">
+            <div class="flex items-center">
+                <button id="toggle-sidebar" class="md:hidden p-2 rounded-md text-gray-600 hover:bg-gray-100">
+                    <i data-lucide="menu"></i>
+                </button>
+                <h2 class="ml-4 text-xl font-semibold text-gray-800">Overview</h2>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="relative hidden sm:block">
+                    <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </span>
+                    <input type="text" placeholder="Search leads..." class="pl-10 pr-4 py-2 border border-gray-200 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-64">
+                </div>
+                
+                <div class="flex items-center space-x-3">
+                    <div class="text-right hidden lg:block">
+                        <p class="text-sm font-semibold text-gray-800">Akshay Tahilani</p>
+                        <p class="text-xs text-gray-500">Administrator</p>
+                    </div>
+                    <img src="https://ui-avatars.com/api/?name=Akshay+Tahilani&background=2563eb&color=fff" alt="Profile" class="h-10 w-10 rounded-full border-2 border-white shadow-sm cursor-pointer">
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-8">
+            
+            <!-- Stat Cards -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <!-- Card 1 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-100 card-shadow flex justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium mb-1">Total Leads</p>
+                        <h3 class="text-2xl font-bold text-gray-800">1,248</h3>
+                        <span class="text-xs text-green-500 font-semibold flex items-center mt-2">
+                            <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +12% this month
+                        </span>
+                    </div>
+                    <div class="h-12 w-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center">
+                        <i data-lucide="users"></i>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-100 card-shadow flex justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium mb-1">Meetings Done</p>
+                        <h3 class="text-2xl font-bold text-gray-800">84</h3>
+                        <span class="text-xs text-blue-500 font-semibold flex items-center mt-2">
+                            <i data-lucide="calendar" class="w-3 h-3 mr-1"></i> On track
+                        </span>
+                    </div>
+                    <div class="h-12 w-12 bg-orange-50 text-orange-600 rounded-full flex items-center justify-center">
+                        <i data-lucide="check-circle"></i>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-100 card-shadow flex justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium mb-1">Quotation Sent</p>
+                        <h3 class="text-2xl font-bold text-gray-800">42</h3>
+                        <span class="text-xs text-gray-400 font-semibold flex items-center mt-2">
+                            <i data-lucide="minus" class="w-3 h-3 mr-1"></i> Same as last week
+                        </span>
+                    </div>
+                    <div class="h-12 w-12 bg-purple-50 text-purple-600 rounded-full flex items-center justify-center">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div class="bg-white p-6 rounded-xl border border-gray-100 card-shadow flex justify-between">
+                    <div>
+                        <p class="text-sm text-gray-500 font-medium mb-1">Conversions</p>
+                        <h3 class="text-2xl font-bold text-gray-800">12.5%</h3>
+                        <span class="text-xs text-green-500 font-semibold flex items-center mt-2">
+                            <i data-lucide="arrow-up-right" class="w-3 h-3 mr-1"></i> +2.4% peak
+                        </span>
+                    </div>
+                    <div class="h-12 w-12 bg-green-50 text-green-600 rounded-full flex items-center justify-center">
+                        <i data-lucide="bar-chart-3"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Chart Area -->
+                <div class="lg:col-span-4 bg-white p-6 rounded-xl border border-gray-100 card-shadow">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-bold text-gray-800">Leads Distribution</h4>
+                        <select id="citySelect" class="text-xs bg-gray-50 border border-gray-200 rounded px-2 py-1 outline-none">
+                            <option>Mumbai</option>
+                            <option>Pune</option>
+                            <option>Bengaluru</option>
+                            <option>Nagpur</option>
+                        </select>
+                    </div>
+                    <div id="leadsChart" class="w-full" style="height: 300px;"></div>
+                </div>
+
+                <!-- Table Area -->
+                <div class="lg:col-span-8 bg-white p-6 rounded-xl border border-gray-100 card-shadow overflow-hidden">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-bold text-gray-800">Recently Added Leads</h4>
+                        <button class="text-sm text-blue-600 font-semibold hover:underline">View All</button>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-50 text-gray-500 text-xs uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-4 py-3 font-semibold rounded-l-lg">ID</th>
+                                    <th class="px-4 py-3 font-semibold">Name</th>
+                                    <th class="px-4 py-3 font-semibold">Locality</th>
+                                    <th class="px-4 py-3 font-semibold">Type</th>
+                                    <th class="px-4 py-3 font-semibold">Status</th>
+                                    <th class="px-4 py-3 font-semibold rounded-r-lg text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-4 text-sm font-medium text-blue-600">#3785</td>
+                                    <td class="px-4 py-4 text-sm text-gray-800">Bhavin Dave</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">Panvel</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">Channel Partner</td>
+                                    <td class="px-4 py-4">
+                                        <span class="px-2 py-1 text-xs font-semibold bg-orange-100 text-orange-600 rounded-full">Meeting Proposed</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-right">
+                                        <button class="p-1 hover:text-blue-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-4 text-sm font-medium text-blue-600">#3783</td>
+                                    <td class="px-4 py-4 text-sm text-gray-800">Rohit Verma</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">Ghatkopar West</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">Lead Only</td>
+                                    <td class="px-4 py-4">
+                                        <span class="px-2 py-1 text-xs font-semibold bg-green-100 text-green-600 rounded-full">New</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-right">
+                                        <button class="p-1 hover:text-blue-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-4 text-sm font-medium text-blue-600">#3780</td>
+                                    <td class="px-4 py-4 text-sm text-gray-800">Pavan Mokhare</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">Mumbai Central</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">Channel Partner</td>
+                                    <td class="px-4 py-4">
+                                        <span class="px-2 py-1 text-xs font-semibold bg-green-100 text-green-600 rounded-full">New</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-right">
+                                        <button class="p-1 hover:text-blue-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-gray-50 transition">
+                                    <td class="px-4 py-4 text-sm font-medium text-blue-600">#3775</td>
+                                    <td class="px-4 py-4 text-sm text-gray-800">Sukrajit Kumar</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">New Panvel</td>
+                                    <td class="px-4 py-4 text-sm text-gray-600">Investor</td>
+                                    <td class="px-4 py-4">
+                                        <span class="px-2 py-1 text-xs font-semibold bg-red-100 text-red-600 rounded-full">High Priority</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-right">
+                                        <button class="p-1 hover:text-blue-600"><i data-lucide="eye" class="w-4 h-4"></i></button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <footer class="bg-white border-t border-gray-200 py-4 px-8 flex justify-between items-center text-xs text-gray-500">
+            <div>© <span id="year"></span> Akshay Tahilani CRM</div>
+            <div>Developed by <a href="#" class="text-blue-600 hover:underline">Xalcontech</a></div>
+        </footer>
+    </main>
+
+    <script>
+        // Set Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Mobile Sidebar Toggle
+        const toggleBtn = document.getElementById('toggle-sidebar');
+        const sidebar = document.getElementById('sidebar');
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('hidden');
+            sidebar.classList.toggle('absolute');
+            sidebar.classList.toggle('h-full');
+            sidebar.classList.toggle('z-50');
+        });
+
+        // Initialize Distribution Chart
+        const chartDom = document.getElementById('leadsChart');
+        const myChart = echarts.init(chartDom);
+        const option = {
+            tooltip: { trigger: 'item' },
+            legend: { bottom: '0%', left: 'center', icon: 'circle' },
+            series: [
+                {
+                    name: 'Leads By Type',
+                    type: 'pie',
+                    radius: ['40%', '70%'],
+                    avoidLabelOverlap: false,
+                    itemStyle: { borderRadius: 10, borderColor: '#fff', borderWidth: 2 },
+                    label: { show: false, position: 'center' },
+                    emphasis: {
+                        label: { show: true, fontSize: '18', fontWeight: 'bold' }
+                    },
+                    labelLine: { show: false },
+                    data: [
+                        { value: 1048, name: 'Channel Partner', itemStyle: { color: '#3b82f6' } },
+                        { value: 735, name: 'Direct Lead', itemStyle: { color: '#10b981' } },
+                        { value: 580, name: 'Referral', itemStyle: { color: '#f59e0b' } },
+                        { value: 484, name: 'Web Portal', itemStyle: { color: '#8b5cf6' } }
+                    ]
+                }
+            ]
+        };
+        myChart.setOption(option);
+
+        // Handle Resize
+        window.addEventListener('resize', function() {
+            myChart.resize();
+        });
+
+        // Simulating City Change
+        document.getElementById('citySelect').addEventListener('change', function() {
+            // Re-render chart with new random values
+            const newData = option.series[0].data.map(item => ({
+                ...item,
+                value: Math.floor(Math.random() * 1000)
+            }));
+            myChart.setOption({
+                series: [{ data: newData }]
+            });
+        });
+    </script>
+</body>
+</html>
